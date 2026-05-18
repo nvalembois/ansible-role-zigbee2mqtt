@@ -1,0 +1,23 @@
+---
+# defaults file for zigbee2mqtt
+zigbee2mqtt_registry: docker.io
+zigbee2mqtt_image: koenkk/zigbee2mqtt
+zigbee2mqtt_version: latest
+
+## Configuration
+zigbee2mqtt_permit_join: false
+zigbee2mqtt_homeassistant: false
+zigbee2mqtt_mqtt_base_topic: 'zigbee2mqtt'
+zigbee2mqtt_mqtt_server: 'mqtt://localhost'
+zigbee2mqtt_mqtt_user: null
+zigbee2mqtt_mqtt_password: null
+zigbee2mqtt_serial_port: '/dev/ttyACM0'
+zigbee2mqtt_serial_adapter: ezsp
+zigbee2mqtt_serial_rtscts: false
+zigbee2mqtt_serial_baudrate: 115200
+zigbee2mqtt_group_add: [ 'tty', 'dialout' ]
+zigbee2mqtt_frontend_port: null 
+
+zigbee2mqtt_uid: 10000
+zigbee2mqtt_gid: 10000
+zigbee2mqtt_data_path: '/var/lib/zigbee2mqtt'

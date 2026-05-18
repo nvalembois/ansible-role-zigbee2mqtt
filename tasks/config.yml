@@ -1,0 +1,29 @@
+---
+# tasks file for zigbee2mqtt
+
+- name: Check backup file
+  ansible.builtin.set_fact: # https://docs.ansible.com/ansible/latest/collections/ansible/builtin/set_fact_module.html
+    zigbee2mqtt_backup_file: "{{ backup_file }}"
+  when: 
+    - zigbee2mqtt_backup_file is not defined
+    - backup_file is string
+  vars:
+    backup_file: "{{ lookup('ansible.builtin.fileglob', 'zigbee2mqtt.tgz') }}"
+
+- name: Create zigbee2mqtt config file
+  ansible.builtin.template: # https://docs.ansible.com/ansible/latest/collections/ansible/builtin/template_module.html
+    src: configuration.yaml.j2
+    dest: '{{ zigbee2mqtt_data_path }}/configuration.yaml'
+    owner: '{{ zigbee2mqtt_uid }}'
+    group: '{{ zigbee2mqtt_gid }}'
+    mode: '{{ zigbee2mqtt_config_file_mode }}'
+  when: zigbee2mqtt_backup_file is not defined
+
+- name: Restore zigbee2mqtt backup
+  ansible.builtin.unarchive: # https://docs.ansible.com/ansible/latest/collections/ansible/builtin/unarchive_module.html
+    src: '{{ zigbee2mqtt_backup_file }}'
+    dest: '{{ zigbee2mqtt_data_path }}'
+    owner: '{{ zigbee2mqtt_uid }}'
+    group: '{{ zigbee2mqtt_gid }}'
+    mode: '{{ zigbee2mqtt_config_file_mode }}'
+  when: zigbee2mqtt_backup_file is defined

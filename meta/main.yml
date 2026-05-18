@@ -1,0 +1,16 @@
+galaxy_info:
+  author: Nicolas Valembois (nvalembois@live.com)
+  description: Install and configure podman
+  license: GPL-2.0-or-later
+
+  min_ansible_version: '2.1'
+
+  platforms:
+    - name: Debian
+      versions:
+        - bullseye
+
+  galaxy_tags: []
+
+dependencies:
+  - role: podman

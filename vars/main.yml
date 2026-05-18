@@ -1,0 +1,4 @@
+---
+# vars file for zigbee2mqtt
+zigbee2mqtt_dir_mode: '0750'
+zigbee2mqtt_config_file_mode: '0640'

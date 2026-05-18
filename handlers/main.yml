@@ -1,0 +1,9 @@
+---
+# handlers file for zigbee2mqtt
+
+- name: restart zigbee2mqtt
+  ansible.builtin.systemd:
+    name: container-zigbee2mqtt
+    daemon_reload: '{{ zigbee2mqtt_service.changed }}'
+    state: 'restarted'
+    enabled: true

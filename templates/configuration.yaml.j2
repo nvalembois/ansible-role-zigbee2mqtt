@@ -1,0 +1,115 @@
+# Home Assistant integration (MQTT discovery)
+homeassistant: {{ zigbee2mqtt_homeassistant }}
+
+# allow new devices to join
+permit_join: {{ zigbee2mqtt_permit_join }}
+
+# MQTT settings
+mqtt:
+  base_topic: '{{ zigbee2mqtt_mqtt_base_topic }}'
+  server: '{{ zigbee2mqtt_mqtt_server }}'
+  {%- if zigbee2mqtt_mqtt_user %}
+  user: '{{ zigbee2mqtt_mqtt_user }}'
+  {% endif %}
+  {%- if zigbee2mqtt_mqtt_password %}
+  password: '{{ zigbee2mqtt_mqtt_password }}'
+  {% endif %}
+
+{% if zigbee2mqtt_frontend_port %}
+frontend:
+  port: {{ zigbee2mqtt_frontend_port }}
+{% endif %}
+
+# Serial settings
+serial:
+  port: '/dev/ttyACM0'
+  adapter: {{ zigbee2mqtt_serial_adapter }}
+  rtscts: {{ zigbee2mqtt_serial_rtscts }}
+  baudrate: {{ zigbee2mqtt_serial_baudrate }}
+
+advanced:
+  homeassistant_legacy_entity_attributes: false
+  legacy_api: false
+  legacy_availability_payload: false
+  log_output: [ 'console' ]
+  log_level: warn
+  channel: 15
+  ext_pan_id:
+    - 207
+    - 107
+    - 98
+    - 52
+    - 89
+    - 17
+    - 245
+    - 133
+  pan_id: 37872
+  network_key:
+    - 160
+    - 46
+    - 68
+    - 155
+    - 8
+    - 27
+    - 34
+    - 166
+    - 102
+    - 247
+    - 114
+    - 57
+    - 128
+    - 93
+    - 99
+    - 212
+  last_seen: ISO_8601_local
+device_options:
+  legacy: false
+devices:
+  '0x54ef44100044821d':
+    friendly_name: lum_entree_salle
+  '0x54ef441000447b92':
+    friendly_name: lum_entree_perron
+  '0x00124b00252be1bf':
+    friendly_name: Salle
+  '0x54ef4410001ae843':
+    friendly_name: int_salle_salon
+  '0x54ef4410002851bc':
+    friendly_name: lum_salon_terrasse
+  '0x847127fffec44241':
+    friendly_name: Salon
+  '0x54ef4410001aed86':
+    friendly_name: int_escalier_salle
+  '0x54ef44100076c960':
+    friendly_name: lum_escalier
+  '0x00124b002a4f06d0':
+    friendly_name: ch_auxane
+  '0x00124b002a521c73':
+    friendly_name: ch_maelik
+  '0x54ef4410005c9b7f':
+    friendly_name: lum_ch_anaelle
+  '0x00158d0008f32097':
+    friendly_name: int_ch_anaelle
+  '0x540f57fffefdc5a8':
+    friendly_name: baie_salon
+  '0x00124b00251cce4a':
+    friendly_name: ch_amis
+  '0x00124b00251d2af2':
+    friendly_name: ch_parents
+  '0x00124b00252be03d':
+    friendly_name: ch_anaelle
+  '0x540f57fffefdd8dc':
+    friendly_name: '0x540f57fffefdd8dc'
+  '0x540f57fffee1a3a7':
+    friendly_name: '0x540f57fffee1a3a7'
+  '0x540f57fffe896eed':
+    friendly_name: '0x540f57fffe896eed'
+  '0x540f57fffe6832b2':
+    friendly_name: '0x540f57fffe6832b2'
+  '0x00158d0001bf2878':
+    friendly_name: '0x00158d0001bf2878'
+  '0x00124b00291204ee':
+    friendly_name: '0x00124b00291204ee'
+  '0x00124b0029293ae4':
+    friendly_name: '0x00124b0029293ae4'
+  '0x00158d0008c962ab':
+    friendly_name: '0x00158d0008c962ab'

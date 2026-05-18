@@ -1,0 +1,71 @@
+---
+# tasks file for zigbee2mqtt
+
+- name: Create zigbee2mqtt data path
+  ansible.builtin.file:
+    path: '{{ zigbee2mqtt_data_path }}'
+    owner: '{{ zigbee2mqtt_uid }}'
+    group: '{{ zigbee2mqtt_gid }}'
+    mode: '{{ zigbee2mqtt_dir_mode }}'
+    state: directory
+
+- name: Check zigbee2mqtt config file
+  ansible.builtin.stat: # https://docs.ansible.com/ansible/latest/collections/ansible/builtin/stat_module.html
+    path: '{{ zigbee2mqtt_data_path }}/configuration.yaml'
+    get_checksum: false
+    get_mime: false
+  check_mode: false
+  when: zigbee2mqtt_backup_file is not defined
+  register: z2m_config_file
+
+- name: Create or restore config
+  ansible.builtin.include_tasks: # https://docs.ansible.com/ansible/latest/collections/ansible/builtin/include_tasks_module.html
+    file: congig.yml
+  when:
+    - zigbee2mqtt_backup_file is defined
+    - not z2m_config_file.exists
+
+
+# - name: Create zigbee2mqtt config file
+#   ansible.builtin.template:
+#     src: configuration.yaml.j2
+#     dest: '{{ zigbee2mqtt_data_path }}/configuration.yaml'
+#     owner: '{{ zigbee2mqtt_uid }}'
+#     group: '{{ zigbee2mqtt_gid }}'
+#     mode: '{{ zigbee2mqtt_config_file_mode }}'
+#   notify: restart zigbee2mqtt
+
+- name: Create zigbee2mqtt container
+  containers.podman.podman_container:
+    name: zigbee2mqtt
+    image: '{{ zigbee2mqtt_registry }}/{{ zigbee2mqtt_image }}:{{ zigbee2mqtt_version }}'
+    expose:
+      - '8080'
+      - '{{ zigbee2mqtt_frontend_port }}'
+    publish:
+      - '0.0.0.0:8080:8080'
+      - '0.0.0.0:{{ zigbee2mqtt_frontend_port }}:{{ zigbee2mqtt_frontend_port }}'
+    log_driver: journald
+    mounts:
+      - 'type=bind,source={{ zigbee2mqtt_data_path }},destination=/app/data'
+      - 'type=bind,source=/run/udev,destination=/run/udev,ro=true'
+    read_only: true
+    # cap_drop: [ 'ALL' ]
+    device:
+      - '{{ zigbee2mqtt_serial_port }}:/dev/ttyACM0'
+    env:
+      TZ: Europe/Paris
+    user: '{{ zigbee2mqtt_uid }}:{{ zigbee2mqtt_gid }}'
+    group_add: '{{ zigbee2mqtt_group_add }}'
+    state: created
+  notify: restart zigbee2mqtt
+
+- name: Create zigbee2mqtt service
+  containers.podman.podman_generate_systemd:
+    name: zigbee2mqtt
+    dest: /etc/systemd/system
+  register: zigbee2mqtt_service
+  notify: restart zigbee2mqtt
+
+- name: Flush handlers
+  ansible.builtin.meta: flush_handlers
